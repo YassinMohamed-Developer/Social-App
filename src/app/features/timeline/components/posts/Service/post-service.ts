@@ -9,19 +9,14 @@ import { Observable } from 'rxjs';
 export class PostService {
 
 
-  headers = {
-    headers: {
-    'Authorization': `Bearer ${localStorage.getItem('token')}`,
-  }
-};
   private readonly httpclient = inject(HttpClient);
 
   GetAllPosts() : Observable<any> {
     return this.httpclient.get(environment.BaseUrl +
-        '/posts', this.headers);
+        '/posts');
   }
 
   CreatePost(body:object) : Observable<any>{
-    return this.httpclient.post(environment.BaseUrl + '/posts',body,this.headers)
+    return this.httpclient.post(environment.BaseUrl + '/posts',body)
   }
 }

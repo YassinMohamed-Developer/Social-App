@@ -8,23 +8,17 @@ import { environment } from '../../../../../../environments/environment.developm
 })
 export class CommentService {
 
-  headers = {
-    headers: {
-    'Authorization': `Bearer ${localStorage.getItem('token')}`,
-    }
-  }
-
   private readonly httpClient = inject(HttpClient)
 
   GetPostComment(pagenumber:number = 1,limit:number = 10,postId:any):Observable<any>
   { 
     return this.httpClient.get(environment.BaseUrl +
-      `/posts/${postId}/comments?page=${pagenumber}&limit=${limit}`,this.headers)
+      `/posts/${postId}/comments?page=${pagenumber}&limit=${limit}`)
   }
 
   PostComment(body:object,postId:string) : Observable<any>
   {
     return this.httpClient.post(environment.BaseUrl +
-        `/posts/${postId}/comments`,body,this.headers)
+        `/posts/${postId}/comments`,body)
   }
 }

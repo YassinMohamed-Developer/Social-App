@@ -1,0 +1,56 @@
+.post-menu {
+  position: relative;
+}
+
+.post-menu-button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: #334155;
+  cursor: pointer;
+  list-style: none;
+}
+
+.post-menu-button::-webkit-details-marker {
+  display: none;
+}
+
+.post-menu-button:hover,
+.post-menu[open] .post-menu-button {
+  background: #f1f5f9;
+}
+
+.post-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: 176px;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.14);
+}
+
+.post-menu-list button {
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post-menu-list button:hover {
+  background: #f1f5f9;
+}
+
+.post-menu-list .delete-post {
+  color: #dc2626;
+}

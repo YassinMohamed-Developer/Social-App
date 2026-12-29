@@ -1,0 +1,56 @@
+<header class="app-navbar">
+  <div class="navbar-inner">
+    <a class="brand" routerLink="/timeline" aria-label="Route Posts home">
+      <img src="/assests/route.jpg" alt="" class="brand-logo" />
+      <span>Route Posts</span>
+    </a>
+
+    <nav class="main-navigation" aria-label="Main navigation">
+      <a
+        routerLink="/timeline"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z" />
+          <path d="M9 21v-7h6v7" />
+        </svg>
+        <span>timeline</span>
+      </a>
+
+      <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 20c.4-4 3-6 7-6s6.6 2 7 6" />
+        </svg>
+        <span>Profile</span>
+      </a>
+
+      <a routerLink="/notifications" routerLinkActive="active" class="nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8 8 0 0 1-8.5 7.9 8.8 8.8 0 0 1-3-.5L4 20l1.2-4A8 8 0 1 1 21 11.5Z" />
+        </svg>
+        <span>notifications</span>
+      </a>
+    </nav>
+
+    <div class="profile-menu">
+      <button
+        id="profile-menu-button"
+        data-dropdown-toggle="profile-menu"
+        class="profile-button"
+        type="button"
+        aria-label="Open profile menu"
+      >
+        <span aria-hidden="true">🧑🏽‍💻</span>
+      </button>
+
+      <div id="profile-menu" class="profile-dropdown hidden">
+        <a routerLink="/profile">Profile</a>
+        <a routerLink="/settings">Settings</a>
+        <button type="button" class="logout-button" (click)="logout()">Log out</button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -15,5 +15,4 @@ export class LoginService {
   LoginUser(User: LoginUserData) : Observable<any> {
     return this.httpclient.post(environment.BaseUrl + '/users/signin', User);
   }
-
 }

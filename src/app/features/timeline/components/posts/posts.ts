@@ -2,10 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { PostService } from './Service/post-service';
 import { PostData } from './models/post-data';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Comment } from './comment/comment';
 
 @Component({
   selector: 'app-posts',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Comment],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })

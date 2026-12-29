@@ -207,14 +207,15 @@
             Like
         </button>
         <button
-            class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
-        >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.2 8.2 0 0 1-8.5 8.2 9 9 0 0 1-3.3-.6L4 20l1.2-4A8 8 0 1 1 21 11.5Z" />
-            </svg>
-            Comment
-        </button>
-        <button
+            #commentBtn
+                class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+            >
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.2 8.2 0 0 1-8.5 8.2 9 9 0 0 1-3.3-.6L4 20l1.2-4A8 8 0 1 1 21 11.5Z" />
+                </svg>
+                Comment
+            </button>
+            <button
             class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
         >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -223,9 +224,13 @@
             </svg>
             Share
         </button>
-        </div>
-
-        <hr class="border-t border-slate-200 mt-1 mb-4" />
+    </div>
+    <hr class="border-t border-slate-200 mt-1 mb-4" />
+    @defer(on interaction(commentBtn)) 
+    {
+        <app-comment [postId] = "post._id"></app-comment>
+    }
+    
 
     
     </div>

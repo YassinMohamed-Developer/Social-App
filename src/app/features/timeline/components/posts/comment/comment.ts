@@ -27,6 +27,7 @@ export class Comment implements OnInit {
   editingCommentId = signal<string | null>(null);
   editContent = new FormControl('');
   isUpdating = signal(false);
+  deletingCommentId = signal<string | null>(null);
 
   Comments = signal<CommentData[]>([]);
 
@@ -101,6 +102,30 @@ export class Comment implements OnInit {
       error: (err) => {
         console.log(err);
         this.isUpdating.set(false);
+      },
+    });
+  }
+
+  DeleteComment(commentId: string): void {
+    if (this.deletingCommentId()) {
+      return;
+    }
+
+    this.deletingCommentId.set(commentId);
+
+    this.commentService.DeleteComment(this.postId(), commentId).subscribe({
+      next: () => {
+        this.Comments.update((comments) =>
+          comments.filter((comment) => comment._id !== commentId)
+        );
+        if (this.editingCommentId() === commentId) {
+          this.cancelEdit();
+        }
+        this.deletingCommentId.set(null);
+      },
+      error: (err) => {
+        console.log(err);
+        this.deletingCommentId.set(null);
       },
     });
   }

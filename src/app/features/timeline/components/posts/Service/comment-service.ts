@@ -32,4 +32,9 @@ export class CommentService {
     return this.httpClient.post(environment.BaseUrl + 
       `/posts/${postid}/comments/${commentid}/replies`, body)
   }
+
+  UpdateComment(postId:string,commentId:string,body:object):Observable<any>{
+    return this.httpClient.put(environment.BaseUrl +
+      `/posts/${postId}/comments/${commentId}`, body)
+  }
 }

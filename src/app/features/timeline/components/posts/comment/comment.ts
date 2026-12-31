@@ -22,6 +22,11 @@ export class Comment implements OnInit {
   content = new FormControl('');
   isSubmitting = signal(false);
 
+  currentUserId = signal('');
+  editingCommentId = signal<string | null>(null);
+  editContent = new FormControl('');
+  isUpdating = signal(false);
+
   Comments = signal<CommentData[]>([]);
 
   private goToPage(page:number) : void{
@@ -62,7 +67,62 @@ export class Comment implements OnInit {
       },
     });
   }
+
+  startEdit(comment: CommentData): void {
+    this.editingCommentId.set(comment._id);
+    this.editContent.setValue(comment.content);
+  }
+
+  cancelEdit(): void {
+    this.editingCommentId.set(null);
+    this.editContent.reset('');
+  }
+
+  UpdateComment(commentId: string): void {
+    const updatedContent = this.editContent.value?.trim();
+
+    if (!updatedContent || this.isUpdating()) {
+      return;
+    }
+
+    this.isUpdating.set(true);
+
+    this.commentService.UpdateComment(this.postId(), commentId, { content: updatedContent }).subscribe({
+      next: () => {
+        this.Comments.update((comments) =>
+          comments.map((comment) =>
+            comment._id === commentId ? { ...comment, content: updatedContent } : comment
+          )
+        );
+        this.cancelEdit();
+        this.isUpdating.set(false);
+      },
+      error: (err) => {
+        console.log(err);
+        this.isUpdating.set(false);
+      },
+    });
+  }
+
   ngOnInit(): void {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        this.currentUserId.set(JSON.parse(storedUser)._id ?? '');
+      } catch {
+        console.error('Invalid stored user data');
+      }
+    }
+
+    const storedUserId = localStorage.getItem('userid');
+    if (storedUserId && !this.currentUserId()) {
+      try {
+        this.currentUserId.set(JSON.parse(storedUserId)._id ?? '');
+      } catch {
+        console.error('Invalid stored user id');
+      }
+    }
+
     this.GetCommentData(this.page())
   }
 

@@ -3,10 +3,11 @@ import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { CommentService } from '../Service/comment-service';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ReplyComment } from './reply-comment/reply-comment';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-comment',
-  imports: [ReactiveFormsModule, ReplyComment],
+  imports: [ReactiveFormsModule, ReplyComment,DatePipe],
   templateUrl: './comment.html',
   styleUrl: './comment.css',
 })

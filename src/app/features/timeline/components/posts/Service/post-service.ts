@@ -19,4 +19,9 @@ export class PostService {
   CreatePost(body:any) : Observable<any>{
     return this.httpclient.post(environment.BaseUrl + '/posts',body)
   }
+  PutLike(postid:string):Observable<any>{
+    return this.httpclient.put(environment.BaseUrl
+        + `/posts/${postid}/like`,null)
+
+  }
 }

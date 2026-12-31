@@ -7,7 +7,7 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-posts',
-  imports: [ReactiveFormsModule, Comment,DatePipe],
+  imports: [ReactiveFormsModule, Comment, DatePipe],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -22,6 +22,7 @@ export class Posts implements OnInit {
   previewImage = signal<File | null>(null);
 
   imgSrc = signal('');
+
   
   userid = signal('');
   currentUser = signal<User | null>(null);
@@ -112,5 +113,33 @@ export class Posts implements OnInit {
         }
     })
 
+  }
+
+  LikePost(postid:string):void{
+    this.postservice.PutLike(postid).subscribe({
+      next:(res) => {
+        this.AllPosts.update(AllPosts => 
+          AllPosts.map(post => 
+            post._id === postid
+            ? {...post,isLiked: !post.isLiked}
+            : post
+          )
+        );
+      },
+      error:(err) => {
+        console.log(err.message);
+      }
+    })
+
+  }
+
+  showReactionPicker(event: MouseEvent): void {
+    const button = event.currentTarget as HTMLElement;
+    const picker = button.parentElement?.querySelector('.reaction-picker') as HTMLElement | null;
+    if (!picker) {
+      return;
+    }
+
+    picker.classList.remove('invisible', 'pointer-events-none', 'opacity-0');
   }
 }

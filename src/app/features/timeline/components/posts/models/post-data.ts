@@ -1,5 +1,4 @@
 
-
 export interface PostData {
     _id: string;
     body: string;
@@ -8,6 +7,7 @@ export interface PostData {
     user: User;
     sharedPost: null;
     likes: any[];
+    isLiked?: boolean;
     createdAt: string;
     commentsCount: number;
     sharesCount: number;

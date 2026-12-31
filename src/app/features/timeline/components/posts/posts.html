@@ -199,15 +199,60 @@
 
         <!-- buttons like - comment - share -->
         <div class="flex items-center justify-between px-1 py-1">
-        <button
-            class="flex-1 cursor-pointer flex items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
-        >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 10v10H3V10h4Z" />
-                <path d="M7 19h10.2a2 2 0 0 0 2-1.7l1-6A2 2 0 0 0 18.2 9H14l.5-3.2A2.8 2.8 0 0 0 11.8 2L7 10Z" />
-            </svg>
-            Like
-        </button>
+            
+    <div class="reaction-shell relative flex-1">
+            <div
+                #reactionPicker
+                class="reaction-picker invisible pointer-events-none opacity-0"
+                aria-label="Choose a reaction"
+            >
+                <input id="reaction-like-{{ post._id }}" class="reaction-radio reaction-like" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-like-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Like">👍</label>
+
+                <input id="reaction-love-{{ post._id }}" class="reaction-radio reaction-love" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-love-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Love">❤️</label>
+
+                <input id="reaction-care-{{ post._id }}" class="reaction-radio reaction-care" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-care-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Care">🥰</label>
+
+                <input id="reaction-haha-{{ post._id }}" class="reaction-radio reaction-haha" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-haha-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Haha">😆</label>
+
+                <input id="reaction-wow-{{ post._id }}" class="reaction-radio reaction-wow" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-wow-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Wow">😮</label>
+
+                <input id="reaction-sad-{{ post._id }}" class="reaction-radio reaction-sad" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-sad-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Sad">😢</label>
+
+                <input id="reaction-angry-{{ post._id }}" class="reaction-radio reaction-angry" type="radio" name="reaction-{{ post._id }}" />
+                <label for="reaction-angry-{{ post._id }}" (click)="LikePost(post._id); reactionPicker.classList.add('invisible', 'pointer-events-none', 'opacity-0')" class="reaction-button" aria-label="Angry">😡</label>
+            </div>
+
+            <button
+                type="button"
+                (click)="LikePost(post._id)"
+                (mouseenter)="reactionPicker.classList.remove('invisible', 'pointer-events-none', 'opacity-0')"
+                class="like-button"
+                [class.text-blue-600]="post.isLiked"
+                [class.text-slate-600]="!post.isLiked"
+                class="flex w-full cursor-pointer items-center justify-center gap-2 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+            >
+                <svg class="like-thumb h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 10v10H3V10h4Z" />
+                    <path d="M7 19h10.2a2 2 0 0 0 2-1.7l1-6A2 2 0 0 0 18.2 9H14l.5-3.2A2.8 2.8 0 0 0 11.8 2L7 10Z" />
+                </svg>
+                <span class="selected-reaction selected-like">👍</span>
+                <span class="selected-reaction selected-love">❤️</span>
+                <span class="selected-reaction selected-care">🥰</span>
+                <span class="selected-reaction selected-haha">😆</span>
+                <span class="selected-reaction selected-wow">😮</span>
+                <span class="selected-reaction selected-sad">😢</span>
+                <span class="selected-reaction selected-angry">😡</span>
+                <span class="reaction-label-default">{{ post.isLiked ? 'Liked' : 'Like' }}</span>
+                <span class="reaction-label-selected">Liked</span>
+            </button>
+        </div>
+
         <button
             #commentBtn
                 class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"

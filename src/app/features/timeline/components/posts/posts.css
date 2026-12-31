@@ -53,4 +53,97 @@
 
 .post-menu-list .delete-post {
   color: #dc2626;
+  }
+  .reaction-picker {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      z-index: 20;
+      display: flex;
+      visibility: hidden;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 9px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgb(15 23 42 / 0.18);
+      opacity: 0;
+      transform: translateX(-50%) translateY(6px);
+      transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+  }
+
+.reaction-shell:hover .reaction-picker,
+  .reaction-shell:focus-within .reaction-picker {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+  }
+
+  .reaction-radio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+  }
+
+  .reaction-button {
+      display: flex;
+      width: 2.25rem;
+      height: 2.25rem;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 150ms ease;
+  }
+
+  .reaction-button:hover,
+  .reaction-radio:checked + .reaction-button {
+      transform: translateY(-0.35rem) scale(1.18);
+  }
+
+  .selected-reaction {
+      display: none;
+      font-size: 1.25rem;
+      line-height: 1;
+  }
+
+.reaction-shell:has(.reaction-like:checked) .like-thumb,
+.reaction-shell:has(.reaction-love:checked) .like-thumb,
+.reaction-shell:has(.reaction-care:checked) .like-thumb,
+.reaction-shell:has(.reaction-haha:checked) .like-thumb,
+.reaction-shell:has(.reaction-wow:checked) .like-thumb,
+.reaction-shell:has(.reaction-sad:checked) .like-thumb,
+.reaction-shell:has(.reaction-angry:checked) .like-thumb {
+      display: none;
 }
+
+.reaction-shell:has(.reaction-like:checked) .selected-like,
+.reaction-shell:has(.reaction-love:checked) .selected-love,
+.reaction-shell:has(.reaction-care:checked) .selected-care,
+.reaction-shell:has(.reaction-haha:checked) .selected-haha,
+.reaction-shell:has(.reaction-wow:checked) .selected-wow,
+.reaction-shell:has(.reaction-sad:checked) .selected-sad,
+.reaction-shell:has(.reaction-angry:checked) .selected-angry {
+      display: inline;
+  }
+
+  .reaction-label-selected {
+      display: none;
+  }
+
+  .reaction-shell:has(.reaction-radio:checked) .reaction-label-default {
+      display: none;
+  }
+
+  .reaction-shell:has(.reaction-radio:checked) .reaction-label-selected {
+      display: inline;
+      color: #2563eb;
+  }

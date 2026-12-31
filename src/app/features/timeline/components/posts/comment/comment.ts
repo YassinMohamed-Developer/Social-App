@@ -2,10 +2,11 @@ import { CommentData } from './../models/comment-data';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { CommentService } from '../Service/comment-service';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ReplyComment } from './reply-comment/reply-comment';
 
 @Component({
   selector: 'app-comment',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ReplyComment],
   templateUrl: './comment.html',
   styleUrl: './comment.css',
 })
@@ -29,7 +30,7 @@ export class Comment implements OnInit {
     this.commentService.GetPostComment(page,this.limit,this.postId()).subscribe({
       next: (res:any) => {
         const list = res.data?.comments ?? [];
-        this.Comments.update(old => [...old,...list].slice(-20));
+        this.Comments.set(list);
         this.page.set(page);
         this.hasNext.set(list.length === this.limit);
       },
@@ -63,5 +64,18 @@ export class Comment implements OnInit {
   }
   ngOnInit(): void {
     this.GetCommentData(this.page())
+  }
+
+  ViewMore(page:number):void{
+    if(page < 1) return;
+    this.commentService.GetPostComment(page,this.limit,this.postId()).subscribe({
+      next: (res:any) => {
+        const list = res.data?.replies ?? [];
+        this.Comments.set(list);
+        this.page.set(page);
+        this.hasNext.set(list.length === this.limit);
+      },
+      error: err => console.log(err),
+    })
   }
 }

@@ -34,6 +34,10 @@ export class Login {
           if(response.success)
             {
               localStorage.setItem('token', response.data.token);
+              const user = response.data.user;
+              if (user) {
+                localStorage.setItem('user', JSON.stringify(user));
+              }
               this.router.navigate(['/timeline']);
           }
         },

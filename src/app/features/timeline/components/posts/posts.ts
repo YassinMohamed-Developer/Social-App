@@ -1,12 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { PostService } from './Service/post-service';
-import { PostData } from './models/post-data';
+import { PostData, User } from './models/post-data';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Comment } from './comment/comment';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-posts',
-  imports: [ReactiveFormsModule, Comment],
+  imports: [ReactiveFormsModule, Comment,DatePipe],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -23,10 +24,27 @@ export class Posts implements OnInit {
   imgSrc = signal('');
   
   userid = signal('');
+  currentUser = signal<User | null>(null);
+
   ngOnInit() {
-    const storedUser = localStorage.getItem('userid');
+    const storedUser = localStorage.getItem('user');
     if (storedUser) {
-      this.userid.set(JSON.parse(storedUser)._id);
+      try {
+        const user = JSON.parse(storedUser) as User;
+        this.currentUser.set(user);
+        this.userid.set(user._id);
+      } catch {
+        console.error('Invalid stored user data');
+      }
+    }
+
+    const storedUserId = localStorage.getItem('userid');
+    if (storedUserId) {
+      try {
+        this.userid.set(JSON.parse(storedUserId)._id);
+      } catch {
+        console.error('Invalid stored user id');
+      }
     }
     this.GetPostsData();
   }

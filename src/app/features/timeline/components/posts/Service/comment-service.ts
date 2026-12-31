@@ -10,7 +10,7 @@ export class CommentService {
 
   private readonly httpClient = inject(HttpClient)
 
-  GetPostComment(pagenumber:number = 1,limit:number = 10,postId:any):Observable<any>
+  GetPostComment(pagenumber:number = 1,limit:number = 10,postId:string):Observable<any>
   { 
     return this.httpClient.get(environment.BaseUrl +
       `/posts/${postId}/comments?page=${pagenumber}&limit=${limit}`)
@@ -20,5 +20,16 @@ export class CommentService {
   {
     return this.httpClient.post(environment.BaseUrl +
         `/posts/${postId}/comments`,body)
+  }
+
+  GetCommentReplies(pagenumber:number = 1,limit:number = 10,postid:string,commentId:string):Observable<any>
+  {
+    return this.httpClient.get(environment.BaseUrl + 
+      `/posts/${postid}/comments/${commentId}/replies?page=${pagenumber}&limit=${limit}`)
+  }
+
+  CreateCommentReply(postid:string,commentid:string,body:object):Observable<any>{
+    return this.httpClient.post(environment.BaseUrl + 
+      `/posts/${postid}/comments/${commentid}/replies`, body)
   }
 }

@@ -40,7 +40,13 @@
                 >
                     <span>{{ comment.createdAt }}</span>
                     <button class="cursor-pointer hover:underline">Like ({{ comment.likes.length }})</button>
-                    <button class="cursor-pointer hover:underline">Reply ({{ comment.repliesCount }})</button>
+                    <button
+                        #replyButton
+                        type="button"
+                        class="cursor-pointer hover:underline"
+                    >
+                        Reply ({{ comment.repliesCount }})
+                    </button>
                     <button
                     class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
@@ -49,6 +55,13 @@
                     </svg>
                     </button>
                 </div>
+
+                @defer (on interaction(replyButton)) {
+                    <app-reply-comment
+                        [postId]="postId()"
+                        [commentId]="comment._id"
+                    ></app-reply-comment>
+                }
                 </div>
             </div>
             } @empty {
@@ -58,7 +71,7 @@
 
                 <button
                     type="button"
-                    (click)="GetCommentData(page() + 1)"
+                    (click)="ViewMore(page() + 1)"
                     [disabled]="!hasNext()"
                     class="rounded-lg px-3 py-1.5 text-[13px] font-semibold text-blue-600 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >

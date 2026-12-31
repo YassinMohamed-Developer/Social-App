@@ -16,7 +16,7 @@ export class PostService {
         '/posts');
   }
 
-  CreatePost(body:object) : Observable<any>{
+  CreatePost(body:any) : Observable<any>{
     return this.httpclient.post(environment.BaseUrl + '/posts',body)
   }
 }

@@ -28,6 +28,7 @@ export class Comment implements OnInit {
   editContent = new FormControl('');
   isUpdating = signal(false);
   deletingCommentId = signal<string | null>(null);
+  likingCommentId = signal<string | null>(null);
 
   Comments = signal<CommentData[]>([]);
 
@@ -126,6 +127,44 @@ export class Comment implements OnInit {
       error: (err) => {
         console.log(err);
         this.deletingCommentId.set(null);
+      },
+    });
+  }
+
+  isCommentLiked(comment: CommentData): boolean {
+    const userId = this.currentUserId();
+    return Boolean(userId) && comment.likes.includes(userId);
+  }
+
+  LikeComment(commentId: string): void {
+    if (this.likingCommentId() === commentId) {
+      return;
+    }
+
+    this.likingCommentId.set(commentId);
+
+    this.commentService.LikeComment(this.postId(), commentId).subscribe({
+      next: () => {
+        const userId = this.currentUserId();
+        this.Comments.update((comments) =>
+          comments.map((comment) => {
+            if (comment._id !== commentId) {
+              return comment;
+            }
+            const alreadyLiked = comment.likes.includes(userId);
+            return {
+              ...comment,
+              likes: alreadyLiked
+                ? comment.likes.filter((id) => id !== userId)
+                : [...comment.likes, userId],
+            };
+          })
+        );
+        this.likingCommentId.set(null);
+      },
+      error: (err) => {
+        console.log(err);
+        this.likingCommentId.set(null);
       },
     });
   }

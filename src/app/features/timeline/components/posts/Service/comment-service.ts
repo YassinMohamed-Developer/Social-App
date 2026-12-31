@@ -42,4 +42,9 @@ export class CommentService {
     return this.httpClient.delete(environment.BaseUrl +
       `/posts/${postId}/comments/${commentId}`)
   }
+
+  LikeComment(postId:string,commentId:string):Observable<any>{
+    return this.httpClient.put(environment.BaseUrl +
+      `/posts/${postId}/comments/${commentId}/like`, null)
+  }
 }

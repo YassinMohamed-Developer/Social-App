@@ -67,7 +67,15 @@
                     class="flex items-center gap-3 mt-1 ml-2 text-[12px] text-slate-500 font-semibold"
                 >
                     <span>{{ comment.createdAt | date}}</span>
-                    <button class="cursor-pointer hover:underline">Like ({{ comment.likes.length }})</button>
+                    <button
+                        type="button"
+                        (click)="LikeComment(comment._id)"
+                        [disabled]="likingCommentId() === comment._id"
+                        [class.text-blue-600]="isCommentLiked(comment)"
+                        class="cursor-pointer hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {{ isCommentLiked(comment) ? 'Liked' : 'Like' }} ({{ comment.likes.length }})
+                    </button>
                     <button
                         #replyButton
                         type="button"
